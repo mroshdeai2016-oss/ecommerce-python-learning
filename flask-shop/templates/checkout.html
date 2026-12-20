@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+
+{% block title %}إتمام الشراء — متجرنا الإلكتروني{% endblock %}
+
+{% block content %}
+<h1>إتمام الشراء</h1>
+
+<h2>ملخص الطلب</h2>
+<table>
+  <thead>
+    <tr><th>المنتج</th><th>الكمية</th><th>المجموع الفرعي</th></tr>
+  </thead>
+  <tbody>
+    {% for item in items %}
+      <tr>
+        <td>{{ item.product.emoji }} {{ item.product.name }}</td>
+        <td>{{ item.qty }}</td>
+        <td>{{ "{:,}".format(item.subtotal) }} جنيه</td>
+      </tr>
+    {% endfor %}
+  </tbody>
+</table>
+<p class="total">الإجمالي: {{ "{:,}".format(total) }} جنيه</p>
+
+<h2>بيانات التوصيل</h2>
+<form method="post" action="{{ url_for('checkout') }}">
+  <div class="field">
+    <label for="name">الاسم بالكامل</label>
+    <input id="name" type="text" name="name" value="{{ form.name }}" required>
+  </div>
+  <div class="field">
+    <label for="phone">رقم الهاتف</label>
+    <input id="phone" type="tel" name="phone" value="{{ form.phone }}" required>
+  </div>
+  <div class="field">
+    <label for="address">العنوان</label>
+    <textarea id="address" name="address" rows="3" required>{{ form.address }}</textarea>
+  </div>
+  <button type="submit">تأكيد الطلب</button>
+  <a class="btn" href="{{ url_for('cart_view') }}"
+     style="background:#e8ecf1;color:#222;">عودة إلى السلة</a>
+</form>
+{% endblock %}

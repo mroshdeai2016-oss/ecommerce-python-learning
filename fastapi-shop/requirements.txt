@@ -1,0 +1,9 @@
+fastapi
+uvicorn[standard]
+jinja2
+python-multipart
+# psycopg: مكتبة الاتصال بـ PostgreSQL (الإصدار 3).
+# [binary] معناها نسخة جاهزة فيها مكوّنات C مترجمة، فمش محتاج تثبّت أدوات بناء.
+# لو هتشتغل على SQLite بس فهي مش لازمة فعليًا (الكود بيستوردها بس عند
+# وجود DATABASE_URL)، لكنها هنا عشان تجربة PostgreSQL تشتغل على طول.
+psycopg[binary]>=3.1

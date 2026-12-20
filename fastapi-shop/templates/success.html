@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}تم استلام طلبك — متجر FastAPI{% endblock %}
+{% block content %}
+  <div class="success">
+    <h1>🎉 تم استلام طلبك بنجاح!</h1>
+    <p>رقم الطلب: <strong>#{{ order.id }}</strong></p>
+    <p>شكرًا يا {{ order.customer_name }}، سنتواصل معك على {{ order.phone }} لتأكيد التوصيل.</p>
+  </div>
+
+  <h2>تفاصيل الطلب</h2>
+  <table>
+    <thead>
+      <tr><th>المنتج</th><th>الكمية</th><th>سعر القطعة</th><th>المجموع الفرعي</th></tr>
+    </thead>
+    <tbody>
+      {# ملحوظة: order قاموس (dict)، وكلمة items محجوزة لدالة dict.items()،
+         فبنوصل لبنود الطلب بصيغة order["items"] مش order.items #}
+      {% for item in order["items"] %}
+        <tr>
+          <td>{{ item.emoji }} {{ item.name }}</td>
+          <td>{{ item.quantity }}</td>
+          <td>{{ "{:,}".format(item.price) }} جنيه</td>
+          <td>{{ "{:,}".format(item.price * item.quantity) }} جنيه</td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+
+  <div class="total">الإجمالي: {{ "{:,}".format(order.total) }} جنيه</div>
+  <p><strong>عنوان التوصيل:</strong> {{ order.address }}</p>
+
+  <div class="actions">
+    <a class="btn" href="/">متابعة التسوق</a>
+  </div>
+{% endblock %}

@@ -1,0 +1,41 @@
+{% extends "shop/base.html" %}
+{% block title %}سلة التسوق{% endblock %}
+{% block content %}
+<h1>سلة التسوق</h1>
+{% if items %}
+  <table>
+    <thead>
+      <tr><th>المنتج</th><th>السعر</th><th>الكمية</th><th>الإجمالي</th><th></th></tr>
+    </thead>
+    <tbody>
+      {% for item in items %}
+        <tr>
+          <td>{{ item.product.emoji }} {{ item.product.name }}</td>
+          <td>{{ item.product.price }} جنيه</td>
+          <td>
+            {# تعديل الكمية: اكتب رقمًا واضغط تحديث (0 = حذف) #}
+            <form class="qty-form" method="post" action="{% url 'cart_update' item.product.id %}">
+              {% csrf_token %}
+              <input type="number" name="qty" value="{{ item.quantity }}" min="0">
+              <button type="submit">تحديث</button>
+            </form>
+          </td>
+          <td>{{ item.subtotal }} جنيه</td>
+          <td>
+            <form method="post" action="{% url 'cart_remove' item.product.id %}">
+              {% csrf_token %}
+              <button class="danger" type="submit">حذف</button>
+            </form>
+          </td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  <p class="total">الإجمالي: {{ total }} جنيه</p>
+  <a class="btn" href="{% url 'checkout' %}">إتمام الشراء</a>
+  <a href="{% url 'product_list' %}">متابعة التسوق</a>
+{% else %}
+  <p class="empty">سلتك فارغة.</p>
+  <p style="text-align:center"><a class="btn" href="{% url 'product_list' %}">تصفح المنتجات</a></p>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block title %}إتمام الشراء — متجر FastAPI{% endblock %}
+{% block content %}
+  <h1>إتمام الشراء</h1>
+
+  {% if error %}
+    <div class="error">{{ error }}</div>
+  {% endif %}
+
+  <h2>ملخص الطلب</h2>
+  <table>
+    <thead>
+      <tr><th>المنتج</th><th>الكمية</th><th>المجموع الفرعي</th></tr>
+    </thead>
+    <tbody>
+      {% for line in lines %}
+        <tr>
+          <td>{{ line.product.emoji }} {{ line.product.name }}</td>
+          <td>{{ line.quantity }}</td>
+          <td>{{ "{:,}".format(line.subtotal) }} جنيه</td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  <div class="total">الإجمالي: {{ "{:,}".format(total) }} جنيه</div>
+
+  <h2>بيانات التوصيل</h2>
+  <form method="post" action="/checkout">
+    <div class="field">
+      <label for="customer_name">الاسم بالكامل</label>
+      <input type="text" id="customer_name" name="customer_name"
+             value="{{ form.customer_name }}" required>
+    </div>
+    <div class="field">
+      <label for="phone">رقم الهاتف</label>
+      <input type="text" id="phone" name="phone"
+             value="{{ form.phone }}" required>
+    </div>
+    <div class="field">
+      <label for="address">العنوان</label>
+      <textarea id="address" name="address" rows="3" required>{{ form.address }}</textarea>
+    </div>
+    <div class="actions">
+      <button type="submit">تأكيد الطلب ✅</button>
+      <a class="btn secondary" href="/cart">العودة إلى السلة</a>
+    </div>
+  </form>
+{% endblock %}

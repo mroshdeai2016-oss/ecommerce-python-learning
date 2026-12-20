@@ -1,0 +1,22 @@
+{% extends "shop/base.html" %}
+{% block title %}تم الطلب{% endblock %}
+{% block content %}
+<div class="card">
+  <div class="emoji">✅</div>
+  <h1>شكرًا يا {{ order.customer_name }}! تم استلام طلبك</h1>
+  <p>رقم الطلب: <strong>#{{ order.id }}</strong></p>
+  <p>الإجمالي: <strong>{{ order.total }} جنيه</strong> (الدفع عند الاستلام)</p>
+  <p>هنكلمك على {{ order.phone }} لتأكيد التوصيل إلى: {{ order.address }}</p>
+  <table>
+    <tbody>
+      {% for item in order.items.all %}
+        <tr>
+          <td>{{ item.product.emoji }} {{ item.product.name }} × {{ item.quantity }}</td>
+          <td>{{ item.subtotal }} جنيه</td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  <p style="margin-top:18px"><a class="btn" href="{% url 'product_list' %}">العودة للمتجر</a></p>
+</div>
+{% endblock %}

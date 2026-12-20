@@ -1,0 +1,30 @@
+# Blueprint النشر على Render — بيقرأه Render من جذر المستودع على GitHub
+# وبيعمل كل حاجة لوحده: موقع Django (مجاني) + قاعدة PostgreSQL (مجانية).
+# ملحوظة: قاعدة Render المجانية بتنتهي بعد 30 يومًا — للتجربة والتعلم،
+# وبعدها تقدر تبدّل DATABASE_URL لقاعدة Neon من غير أي تغيير في الكود.
+# التفاصيل في DEPLOY.md
+services:
+  - type: web
+    name: django-shop
+    runtime: python
+    plan: free
+    region: frankfurt
+    rootDir: django-shop
+    buildCommand: pip install -r requirements.txt && python manage.py collectstatic --noinput
+    startCommand: python manage.py migrate && python manage.py seed_demo && gunicorn config.wsgi:application --bind 0.0.0.0:$PORT
+    envVars:
+      - key: SECRET_KEY
+        generateValue: true
+      - key: DJANGO_DEBUG
+        value: "False"
+      - key: DATABASE_URL
+        fromDatabase:
+          name: django-shop-db
+          property: connectionString
+
+databases:
+  - name: django-shop-db
+    plan: free
+    region: frankfurt
+    databaseName: django_shop
+    user: shop

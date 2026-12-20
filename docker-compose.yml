@@ -1,0 +1,25 @@
+# تشغيل PostgreSQL محليًا بـ Docker (اختياري — لو Docker مثبت عندك)
+# من داخل مجلد ecommerce-python-learning شغّل:
+#   docker compose up -d
+# هيقوم سيرفر PostgreSQL على localhost:5432
+# بمستخدم shop وكلمة مرور shop123 (تجريبية للتعلم المحلي فقط!)
+# وقاعدة افتراضية shopdb، وبعدين اعمل قواعد المشاريع الثلاثة:
+#   docker compose exec db psql -U shop -d shopdb -c "CREATE DATABASE django_shop;"
+#   docker compose exec db psql -U shop -d shopdb -c "CREATE DATABASE flask_shop;"
+#   docker compose exec db psql -U shop -d shopdb -c "CREATE DATABASE fastapi_shop;"
+# للإيقاف: docker compose down   (البيانات بتفضل محفوظة في الـ volume)
+services:
+  db:
+    image: postgres:16
+    container_name: ecommerce-postgres
+    environment:
+      POSTGRES_USER: shop
+      POSTGRES_PASSWORD: shop123
+      POSTGRES_DB: shopdb
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+
+volumes:
+  postgres-data:

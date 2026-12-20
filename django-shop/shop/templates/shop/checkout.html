@@ -1,0 +1,24 @@
+{% extends "shop/base.html" %}
+{% block title %}إتمام الشراء{% endblock %}
+{% block content %}
+<h1>إتمام الشراء</h1>
+<h2>ملخص الطلب</h2>
+<table>
+  <tbody>
+    {% for item in items %}
+      <tr>
+        <td>{{ item.product.emoji }} {{ item.product.name }} × {{ item.quantity }}</td>
+        <td>{{ item.subtotal }} جنيه</td>
+      </tr>
+    {% endfor %}
+  </tbody>
+</table>
+<p class="total">الإجمالي: {{ total }} جنيه</p>
+<h2>بياناتك</h2>
+<form method="post">
+  {% csrf_token %}
+  {# form.as_p يرسم كل الحقول مع أخطائها تلقائيًا #}
+  {{ form.as_p }}
+  <button type="submit">تأكيد الطلب</button>
+</form>
+{% endblock %}

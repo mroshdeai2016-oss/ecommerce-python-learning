@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+
+{% block title %}تم استلام الطلب — متجرنا الإلكتروني{% endblock %}
+
+{% block content %}
+<div class="card">
+  <div class="emoji">✅</div>
+  <h1>شكرًا لك، {{ order.customer_name }}!</h1>
+  <p>تم استلام طلبك بنجاح.</p>
+  <p class="total">رقم الطلب: {{ order.id }}</p>
+  <p class="muted">
+    سنتصل بك على {{ order.phone }} لتأكيد التوصيل إلى: {{ order.address }}
+  </p>
+</div>
+
+<h2>بنود الطلب</h2>
+<table>
+  <thead>
+    <tr><th>المنتج</th><th>سعر الوحدة</th><th>الكمية</th><th>المجموع الفرعي</th></tr>
+  </thead>
+  <tbody>
+    {% for item in items %}
+      <tr>
+        <td>{{ item.product_name }}</td>
+        <td>{{ "{:,}".format(item.unit_price) }} جنيه</td>
+        <td>{{ item.quantity }}</td>
+        <td>{{ "{:,}".format(item.unit_price * item.quantity) }} جنيه</td>
+      </tr>
+    {% endfor %}
+  </tbody>
+</table>
+<p class="total">الإجمالي: {{ "{:,}".format(order.total) }} جنيه</p>
+
+<a class="btn" href="{{ url_for('index') }}">عودة إلى المنتجات</a>
+{% endblock %}

@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+
+{% block title %}المنتجات — متجرنا الإلكتروني{% endblock %}
+
+{% block content %}
+<h1>المنتجات</h1>
+
+{# فورم البحث والفلترة: GET لأنها عملية عرض، فتظهر القيم في الرابط
+   مثل /?q=سماعات&category=صوتيات ويمكن مشاركتها #}
+<form class="search-bar" method="get" action="{{ url_for('index') }}">
+  <input type="search" name="q" value="{{ q }}" placeholder="ابحث عن منتج...">
+  <select name="category">
+    <option value="">كل التصنيفات</option>
+    {% for category in categories %}
+      <option value="{{ category }}"
+              {% if category == selected_category %}selected{% endif %}>
+        {{ category }}
+      </option>
+    {% endfor %}
+  </select>
+  <button type="submit">بحث</button>
+  {% if q or selected_category %}
+    <a class="btn" href="{{ url_for('index') }}" style="background:#e8ecf1;color:#222;">مسح الفلاتر</a>
+  {% endif %}
+</form>
+
+{% if products %}
+  <div class="grid">
+    {% for product in products %}
+      <div class="card">
+        <div class="emoji">{{ product.emoji }}</div>
+        <h3>
+          <a href="{{ url_for('product_detail', product_id=product.id) }}">
+            {{ product.name }}
+          </a>
+        </h3>
+        <p class="muted">{{ product.category }}</p>
+        <p class="price">{{ "{:,}".format(product.price) }} جنيه</p>
+        {% if product.stock > 0 %}
+          <p class="muted">المتوفر: {{ product.stock }}</p>
+          <form method="post"
+                action="{{ url_for('cart_add', product_id=product.id) }}">
+            <button type="submit">أضف إلى السلة</button>
+          </form>
+        {% else %}
+          <p class="muted">نفد من المخزون</p>
+          <button type="button" disabled>أضف إلى السلة</button>
+        {% endif %}
+      </div>
+    {% endfor %}
+  </div>
+{% else %}
+  <p>لا توجد منتجات مطابقة لبحثك. جرّب كلمة أخرى أو امسح الفلاتر.</p>
+{% endif %}
+{% endblock %}

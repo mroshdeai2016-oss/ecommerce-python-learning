@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block title %}سلة التسوق — متجر FastAPI{% endblock %}
+{% block content %}
+  <h1>🛒 سلة التسوق</h1>
+
+  {% if lines %}
+    <table>
+      <thead>
+        <tr>
+          <th>المنتج</th>
+          <th>السعر</th>
+          <th>الكمية</th>
+          <th>المجموع الفرعي</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for line in lines %}
+          <tr>
+            <td>{{ line.product.emoji }} {{ line.product.name }}</td>
+            <td>{{ "{:,}".format(line.product.price) }} جنيه</td>
+            <td>
+              {# تحديث الكمية: فورم صغير لكل سطر #}
+              <form method="post" action="/cart/update/{{ line.product.id }}"
+                    style="display:flex; gap:6px">
+                <input class="qty-input" type="number" name="quantity"
+                       value="{{ line.quantity }}" min="0" max="{{ line.product.stock }}">
+                <button type="submit" class="secondary">تحديث</button>
+              </form>
+            </td>
+            <td>{{ "{:,}".format(line.subtotal) }} جنيه</td>
+            <td>
+              <form method="post" action="/cart/remove/{{ line.product.id }}">
+                <button type="submit" class="danger">حذف</button>
+              </form>
+            </td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+
+    <div class="total">الإجمالي: {{ "{:,}".format(total) }} جنيه</div>
+
+    <div class="actions">
+      <a class="btn" href="/checkout">إتمام الشراء ←</a>
+      <a class="btn secondary" href="/">متابعة التسوق</a>
+    </div>
+  {% else %}
+    <p class="empty">سلتك فارغة. <a href="/">تصفح المنتجات</a> وأضف ما يعجبك.</p>
+  {% endif %}
+{% endblock %}

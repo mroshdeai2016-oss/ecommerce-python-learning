@@ -1,0 +1,13 @@
+# إعدادات النشر على Render (Blueprint) — التفاصيل في ../DEPLOY.md
+services:
+  - type: web
+    name: flask-shop
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:app --bind 0.0.0.0:$PORT
+    envVars:
+      - key: SECRET_KEY
+        generateValue: true
+      - key: DATABASE_URL
+        sync: false  # هتحط رابط PostgreSQL بنفسك في لوحة Render

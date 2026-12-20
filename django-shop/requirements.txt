@@ -1,0 +1,10 @@
+Django>=5.0,<6.0
+# psycopg هو مشغّل (driver) PostgreSQL: المكتبة اللي بتكلّم سيرفر
+# PostgreSQL فعليًا. بيُستخدم فقط لو ضبطت متغير البيئة DATABASE_URL،
+# ولو شغال على SQLite بس مش هيتلمس — لكن تثبيته من دلوقتي بيخلي
+# التبديل بين القاعدتين مجرد ضبط متغير، بدون خطوات إضافية.
+psycopg[binary]>=3.1
+# للنشر فقط: gunicorn هو سيرفر الإنتاج (بديل runserver)،
+# وwhitenoise بيقدّم ملفات CSS/JS من التطبيق نفسه.
+gunicorn>=21.2
+whitenoise>=6.6

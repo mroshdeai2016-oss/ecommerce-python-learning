@@ -1,0 +1,9 @@
+# ملفات لا تُرفع على GitHub أبدًا
+.venv/
+__pycache__/
+*.pyc
+.env
+db.sqlite3
+shop.db
+staticfiles/
+.pytest_cache/

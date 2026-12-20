@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}{{ product.name }} — متجر FastAPI{% endblock %}
+{% block content %}
+  <div class="card" style="text-align:right; max-width:560px; margin:0 auto">
+    <div class="emoji" style="text-align:center">{{ product.emoji }}</div>
+    <h1 style="text-align:center">{{ product.name }}</h1>
+    <div class="category" style="text-align:center">{{ product.category }}</div>
+    <p>{{ product.description }}</p>
+    <div class="price">{{ "{:,}".format(product.price) }} جنيه</div>
+
+    {% if product.stock > 0 %}
+      <div class="stock">المخزون المتاح: {{ product.stock }}</div>
+      <form method="post" action="/cart/add/{{ product.id }}" style="margin-top:14px">
+        <label>
+          الكمية:
+          <input class="qty-input" type="number" name="quantity" value="1"
+                 min="1" max="{{ product.stock }}">
+        </label>
+        <button type="submit">أضف إلى السلة</button>
+      </form>
+    {% else %}
+      <div class="out">نفد من المخزون</div>
+    {% endif %}
+  </div>
+
+  <p style="text-align:center; margin-top:18px">
+    <a href="/">← العودة إلى كل المنتجات</a>
+  </p>
+{% endblock %}

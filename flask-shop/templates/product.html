@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+
+{% block title %}{{ product.name }} — متجرنا الإلكتروني{% endblock %}
+
+{% block content %}
+<p><a href="{{ url_for('index') }}">← عودة إلى المنتجات</a></p>
+
+<div class="card" style="text-align:right;">
+  <div class="emoji" style="text-align:center;">{{ product.emoji }}</div>
+  <h1>{{ product.name }}</h1>
+  <p class="muted">التصنيف: {{ product.category }}</p>
+  <p>{{ product.description }}</p>
+  <p class="price">{{ "{:,}".format(product.price) }} جنيه</p>
+  <p class="muted">المخزون: {{ product.stock }}</p>
+
+  {% if product.stock > 0 %}
+    <form method="post" action="{{ url_for('cart_add', product_id=product.id) }}">
+      <label for="qty">الكمية:</label>
+      <input id="qty" type="number" name="qty" value="1"
+             min="1" max="{{ product.stock }}" style="width:80px;">
+      <button type="submit">أضف إلى السلة</button>
+    </form>
+  {% else %}
+    <p class="muted">نفد من المخزون حاليًا.</p>
+    <button type="button" disabled>أضف إلى السلة</button>
+  {% endif %}
+</div>
+{% endblock %}

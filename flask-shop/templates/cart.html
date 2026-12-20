@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+
+{% block title %}سلة التسوق — متجرنا الإلكتروني{% endblock %}
+
+{% block content %}
+<h1>سلة التسوق</h1>
+
+{% if items %}
+  <table>
+    <thead>
+      <tr>
+        <th>المنتج</th>
+        <th>سعر الوحدة</th>
+        <th>الكمية</th>
+        <th>المجموع الفرعي</th>
+        <th></th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for item in items %}
+        <tr>
+          <td>{{ item.product.emoji }} {{ item.product.name }}</td>
+          <td>{{ "{:,}".format(item.product.price) }} جنيه</td>
+          <td>
+            {# تعديل الكمية: 0 يعني حذف المنتج من السلة #}
+            <form class="inline" method="post"
+                  action="{{ url_for('cart_update', product_id=item.product.id) }}">
+              <input type="number" name="qty" value="{{ item.qty }}"
+                     min="0" max="{{ item.product.stock }}" style="width:70px;">
+              <button type="submit" class="secondary">تحديث</button>
+            </form>
+          </td>
+          <td>{{ "{:,}".format(item.subtotal) }} جنيه</td>
+          <td>
+            <form class="inline" method="post"
+                  action="{{ url_for('cart_remove', product_id=item.product.id) }}">
+              <button type="submit" class="danger">حذف</button>
+            </form>
+          </td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+
+  <p class="total">الإجمالي: {{ "{:,}".format(total) }} جنيه</p>
+  <a class="btn" href="{{ url_for('checkout') }}">إتمام الشراء</a>
+  <a class="btn" href="{{ url_for('index') }}"
+     style="background:#e8ecf1;color:#222;">متابعة التسوق</a>
+{% else %}
+  <p>سلتك فارغة.</p>
+  <a class="btn" href="{{ url_for('index') }}">تصفح المنتجات</a>
+{% endif %}
+{% endblock %}

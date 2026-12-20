@@ -1,0 +1,41 @@
+{% extends "shop/base.html" %}
+{% block title %}المنتجات{% endblock %}
+{% block content %}
+<h1>المنتجات</h1>
+{# فورم بحث بـ GET: القيم بتظهر في العنوان /?q=...&category=... #}
+<form class="filters" method="get">
+  <input type="search" name="q" value="{{ query }}" placeholder="ابحث عن منتج...">
+  <select name="category">
+    <option value="">كل التصنيفات</option>
+    {% for category in categories %}
+      <option value="{{ category }}" {% if category == selected_category %}selected{% endif %}>{{ category }}</option>
+    {% endfor %}
+  </select>
+  <button type="submit">بحث</button>
+</form>
+{% if products %}
+  <div class="grid">
+    {% for product in products %}
+      <article class="card">
+        <div class="emoji">{{ product.emoji }}</div>
+        <h2><a href="{% url 'product_detail' product.id %}">{{ product.name }}</a></h2>
+        <p class="category">{{ product.category }}</p>
+        <p class="price">{{ product.price }} جنيه</p>
+        {% if product.in_stock %}
+          <p>المتبقي: {{ product.stock }}</p>
+          {# إضافة للسلة بـ POST + csrf_token إجباري في كل فورم POST #}
+          <form method="post" action="{% url 'cart_add' product.id %}">
+            {% csrf_token %}
+            <button type="submit">أضف للسلة</button>
+          </form>
+        {% else %}
+          <p>نفد من المخزون</p>
+          <button disabled>غير متاح</button>
+        {% endif %}
+      </article>
+    {% endfor %}
+  </div>
+{% else %}
+  <p class="empty">لا توجد منتجات مطابقة. جرّب كلمة بحث أخرى، أو شغّل: python manage.py seed_demo</p>
+{% endif %}
+{% endblock %}

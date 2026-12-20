@@ -1,0 +1,47 @@
+/* تنسيق بسيط للتعلم — جرّب تغيّر الألوان بنفسك (تدريب في README) */
+* { box-sizing: border-box; }
+body {
+  font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+  margin: 0; background: #f6f7f9; color: #1f2430;
+}
+header {
+  background: #1f6f5b; color: #fff; padding: 14px 20px;
+  display: flex; justify-content: space-between; align-items: center;
+}
+header a { color: #fff; text-decoration: none; font-weight: bold; }
+main { max-width: 960px; margin: 24px auto; padding: 0 16px 40px; }
+.grid {
+  display: grid; gap: 16px;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+}
+.card {
+  background: #fff; border: 1px solid #e2e5ea; border-radius: 12px;
+  padding: 18px; text-align: center;
+}
+.emoji { font-size: 56px; line-height: 1.2; }
+.price { color: #1f6f5b; font-weight: bold; font-size: 20px; }
+.category { color: #6b7280; font-size: 14px; }
+button, .btn {
+  background: #1f6f5b; color: #fff; border: 0; border-radius: 8px;
+  padding: 9px 18px; cursor: pointer; font-size: 15px; text-decoration: none;
+  display: inline-block;
+}
+button:disabled { background: #9ca3af; cursor: not-allowed; }
+button.danger { background: #b3261e; }
+input, select, textarea {
+  padding: 9px; border: 1px solid #cbd2da; border-radius: 8px;
+  font-size: 15px; width: 100%;
+}
+.filters { display: flex; gap: 10px; margin-bottom: 18px; flex-wrap: wrap; }
+.filters input { flex: 2; } .filters select { flex: 1; }
+.filters button { flex: 0 0 auto; }
+.message { padding: 12px 16px; border-radius: 8px; margin-bottom: 14px; }
+.message.success { background: #dcf2e8; border: 1px solid #1f6f5b; }
+.message.error { background: #fde3e1; border: 1px solid #b3261e; }
+table { width: 100%; border-collapse: collapse; background: #fff; }
+th, td { padding: 12px; border-bottom: 1px solid #e2e5ea; text-align: right; }
+.qty-form { display: flex; gap: 6px; } .qty-form input { width: 70px; }
+.total { font-size: 20px; font-weight: bold; margin: 18px 0; }
+form p { margin: 0 0 14px; } label { display: block; margin-bottom: 6px; font-weight: bold; }
+.errorlist { color: #b3261e; list-style: none; padding: 0; margin: 4px 0; }
+.empty { text-align: center; color: #6b7280; padding: 40px 0; }

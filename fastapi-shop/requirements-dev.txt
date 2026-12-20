@@ -1,0 +1,4 @@
+# حزم إضافية للاختبارات فقط (TestClient يحتاج httpx)
+-r requirements.txt
+httpx
+pytest
